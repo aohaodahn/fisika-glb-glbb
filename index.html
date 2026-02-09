@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Fisika Interaktif</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 1.5rem;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            background-color: #3498db;
+        }
+        
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+        
+        .page {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 3rem 0;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-size: 2.5rem;
+        }
+        
+        h2 {
+            color: #3498db;
+            margin: 1.5rem 0 1rem;
+            font-size: 1.8rem;
+        }
+        
+        h3 {
+            color: #2980b9;
+            margin: 1.2rem 0 0.8rem;
+            font-size: 1.4rem;
+        }
+        
+        p {
+            margin-bottom: 1rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #3498db;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            margin: 0.5rem;
+            transition: background-color 0.3s;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .formula {
+            background-color: #f8f9fa;
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            border-left: 4px solid #3498db;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        th {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .simulation-container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .control-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .control-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+        
+        .slider {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: #d3d3d3;
+            outline: none;
+            opacity: 0.7;
+            transition: opacity 0.2s;
+        }
+        
+        .slider:hover {
+            opacity: 1;
+        }
+        
+        .value-display {
+            display: inline-block;
+            background-color: #f0f0f0;
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+            margin-left: 0.5rem;
+            font-weight: bold;
+        }
+        
+        .animation-area {
+            width: 100%;
+            height: 200px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            position: relative;
+            overflow: hidden;
+            margin: 1.5rem 0;
+        }
+        
+        .object {
+            width: 40px;
+            height: 40px;
+            background-color: #e74c3c;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            left: 20px;
+            transition: left 0.1s linear;
+        }
+        
+        .info-display {
+            display: flex;
+            justify-content: space-around;
+            background-color: #f8f9fa;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-top: 1rem;
+        }
+        
+        .info-item {
+            text-align: center;
+        }
+        
+        .info-label {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .info-value {
+            font-size: 1.2rem;
+            color: #3498db;
+        }
+        
+        .quiz-container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .question {
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+        }
+        
+        .question h3 {
+            margin-bottom: 1rem;
+        }
+        
+        .options {
+            margin-left: 1.5rem;
+        }
+        
+        .option {
+            margin-bottom: 0.5rem;
+        }
+        
+        .option input {
+            margin-right: 0.5rem;
+        }
+        
+        .result {
+            display: none;
+            text-align: center;
+            padding: 1.5rem;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            margin-top: 1.5rem;
+        }
+        
+        .result.show {
+            display: block;
+        }
+        
+        .score {
+            font-size: 2rem;
+            color: #3498db;
+            margin-bottom: 1rem;
+        }
+        
+        .discussion {
+            text-align: left;
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background-color: #e8f4fc;
+            border-radius: 5px;
+        }
+        
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 3rem;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                flex-direction: column;
+                align-items: flex-end;
+            }
+            
+            .nav-links li {
+                margin: 0.3rem 0;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .controls {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Fisika Interaktif</div>
+            <ul class="nav-links">
+                <li><a href="#" class="nav-link active" data-page="home">Beranda</a></li>
+                <li><a href="#" class="nav-link" data-page="materi">Materi</a></li>
+                <li><a href="#" class="nav-link" data-page="simulasi">Simulasi</a></li>
+                <li><a href="#" class="nav-link" data-page="kuis">Kuis</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main>
+        <!-- Halaman Home -->
+        <section id="home" class="page active">
+            <div class="hero">
+                <h1>Media Pembelajaran Fisika Interaktif</h1>
+                <h2>Gerak Lurus Beraturan (GLB) dan Gerak Lurus Berubah Beraturan (GLBB)</h2>
+                <p>Selamat datang di media pembelajaran fisika interaktif! Website ini dirancang untuk membantu siswa SMA memahami konsep Gerak Lurus Beraturan (GLB) dan Gerak Lurus Berubah Beraturan (GLBB) dengan cara yang lebih menarik dan interaktif.</p>
+                <p>Tujuan pembelajaran:</p>
+                <ul style="text-align: left; max-width: 600px; margin: 0 auto;">
+                    <li>Memahami konsep dasar GLB dan GLBB</li>
+                    <li>Membedakan ciri-ciri GLB dan GLBB</li>
+                    <li>Menerapkan rumus GLB dan GLBB dalam soal</li>
+                    <li>Menghubungkan konsep fisika dengan kehidupan sehari-hari</li>
+                </ul>
+                <div style="margin-top: 2rem;">
+                    <a href="#" class="btn nav-link" data-page="materi">Pelajari Materi</a>
+                    <a href="#" class="btn nav-link" data-page="simulasi">Coba Simulasi</a>
+                    <a href="#" class="btn nav-link" data-page="kuis">Tes Pemahaman</a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Halaman Materi -->
+        <section id="materi" class="page">
+            <h1>Materi Gerak Lurus</h1>
+            
+            <div class="card">
+                <h2>Pendahuluan tentang Gerak Lurus</h2>
+                <p>Gerak lurus adalah gerak suatu benda yang lintasannya berupa garis lurus. Gerak lurus dapat dibedakan menjadi dua jenis, yaitu Gerak Lurus Beraturan (GLB) dan Gerak Lurus Berubah Beraturan (GLBB).</p>
+                <p>Gerak lurus merupakan salah satu konsep dasar dalam fisika yang sering kita temui dalam kehidupan sehari-hari, seperti mobil yang bergerak di jalan raya, buah yang jatuh dari pohon, atau lift yang bergerak vertikal.</p>
+            </div>
+            
+            <div class="card">
+                <h2>Gerak Lurus Beraturan (GLB)</h2>
+                <h3>Pengertian</h3>
+                <p>Gerak Lurus Beraturan (GLB) adalah gerak suatu benda pada lintasan lurus dengan kecepatan yang tetap atau konstan. Dalam GLB, tidak ada percepatan karena kecepatan tidak berubah terhadap waktu.</p>
+                
+                <h3>Ciri-ciri GLB</h3>
+                <ul>
+                    <li>Lintasan berupa garis lurus</li>
+                    <li>Kecepatan selalu tetap (konstan)</li>
+                    <li>Percepatan sama dengan nol (a = 0)</li>
+                    <li>Jarak yang ditempuh berbanding lurus dengan waktu</li>
+                </ul>
+                
+                <h3>Rumus GLB</h3>
+                <div class="formula">
+                    v = s/t
+                </div>
+                <p>Dimana:</p>
+                <ul>
+                    <li>v = kecepatan (m/s)</li>
+                    <li>s = jarak atau perpindahan (m)</li>
+                    <li>t = waktu (s)</li>
+                </ul>
+                <div class="formula">
+                    s = v × t
+                </div>
+                <div class="formula">
+                    t = s/v
+                </div>
+                
+                <h3>Contoh Peristiwa GLB dalam Kehidupan Sehari-hari</h3>
+                <ul>
+                    <li>Mobil yang bergerak di jalan tol dengan kecepatan konstan</li>
+                    <li>Kereta api yang bergerak di lintasan lurus dengan kecepatan tetap</li>
+                    <li>Orang yang berjalan di koridor dengan langkah yang teratur</li>
+                    <li>Perahu yang meluncur di air dengan kecepatan konstan</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h2>Gerak Lurus Berubah Beraturan (GLBB)</h2>
+                <h3>Pengertian</h3>
+                <p>Gerak Lurus Berubah Beraturan (GLBB) adalah gerak suatu benda pada lintasan lurus dengan kecepatan yang berubah secara teratur terhadap waktu. Perubahan kecepatan ini disebabkan oleh adanya percepatan yang tetap (konstan).</p>
+                
+                <h3>Ciri-ciri GLBB</h3>
+                <ul>
+                    <li>Lintasan berupa garis lurus</li>
+                    <li>Kecepatan berubah secara teratur terhadap waktu</li>
+                    <li>Percepatan tetap (konstan)</li>
+                    <li>Perubahan jarak tidak berbanding lurus dengan waktu</li>
+                </ul>
+                
+                <h3>Rumus GLBB</h3>
+                <div class="formula">
+                    vt = v0 + a × t
+                </div>
+                <p>Dimana:</p>
+                <ul>
+                    <li>vt = kecepatan akhir (m/s)</li>
+                    <li>v0 = kecepatan awal (m/s)</li>
+                    <li>a = percepatan (m/s²)</li>
+                    <li>t = waktu (s)</li>
+                </ul>
+                <div class="formula">
+                    s = v0 × t + ½ × a × t²
+                </div>
+                <div class="formula">
+                    vt² = v0² + 2 × a × s
+                </div>
+                
+                <h3>Contoh Peristiwa GLBB dalam Kehidupan Sehari-hari</h3>
+                <ul>
+                    <li>Mobil yang sedang dipercepat dari keadaan diam</li>
+                    <li>Benda yang dijatuhkan dari ketinggian tertentu (gerak jatuh bebas)</li>
+                    <li>Sebuah bola yang dilempar vertikal ke atas</li>
+                    <li>Kereta api yang sedang berhenti (perlambatan)</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h2>Tabel Perbedaan GLB dan GLBB</h2>
+                <table>
+                    <tr>
+                        <th>Kriteria</th>
+                        <th>GLB (Gerak Lurus Beraturan)</th>
+                        <th>GLBB (Gerak Lurus Berubah Beraturan)</th>
+                    </tr>
+                    <tr>
+                        <td>Kecepatan</td>
+                        <td>Tetap (konstan)</td>
+                        <td>Berubah secara teratur</td>
+                    </tr>
+                    <tr>
+                        <td>Percepatan</td>
+                        <td>Nol (a = 0)</td>
+                        <td>Tetap (konstan)</td>
+                    </tr>
+                    <tr>
+                        <td>Grafik v-t</td>
+                        <td>Garis lurus sejajar sumbu t</td>
+                        <td>Garis lurus miring</td>
+                    </tr>
+                    <tr>
+                        <td>Grafik s-t</td>
+                        <td>Garis lurus miring</td>
+                        <td>Kurva parabola</td>
+                    </tr>
+                    <tr>
+                        <td>Contoh</td>
+                        <td>Mobil di jalan tol dengan kecepatan konstan</td>
+                        <td>Mobil yang sedang dipercepat dari keadaan diam</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+        
+        <!-- Halaman Simulasi -->
+        <section id="simulasi" class="page">
+            <h1>Simulasi Interaktif</h1>
+            
+            <!-- Simulasi GLB -->
+            <div class="simulation-container">
+                <h2>Simulasi Gerak Lurus Beraturan (GLB)</h2>
+                <p>Atur kecepatan dan waktu untuk melihat bagaimana benda bergerak dengan kecepatan konstan.</p>
+                
+                <div class="controls">
+                    <div class="control-group">
+                        <label for="glb-speed">Kecepatan: <span class="value-display" id="glb-speed-value">10</span> m/s</label>
+                        <input type="range" id="glb-speed" class="slider" min="1" max="30" value="10">
+                    </div>
+                    <div class="control-group">
+                        <label for="glb-time">Waktu: <span class="value-display" id="glb-time-value">5</span> s</label>
+                        <input type="range" id="glb-time" class="slider" min="1" max="10" value="5">
+                    </div>
+                </div>
+                
+                <button class="btn" id="start-glb">Mulai Simulasi</button>
+                <button class="btn" id="reset-glb">Reset</button>
+                
+                <div class="animation-area" id="glb-animation">
+                    <div class="object" id="glb-object"></div>
+                </div>
+                
+                <div class="info-display">
+                    <div class="info-item">
+                        <div class="info-label">Kecepatan</div>
+                        <div class="info-value" id="glb-info-speed">10 m/s</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Waktu</div>
+                        <div class="info-value" id="glb-info-time">0 s</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Jarak</div>
+                        <div class="info-value" id="glb-info-distance">0 m</div>
+                    </div>
+                </div>
+                
+                <div class="card" style="margin-top: 1.5rem;">
+                    <h3>Penjelasan Simulasi GLB</h3>
+                    <p>Dalam simulasi ini, Anda dapat melihat bagaimana benda bergerak dengan kecepatan konstan. Perhatikan bahwa benda bergerak dengan kecepatan yang sama setiap saat, sehingga jarak yang ditempuh berbanding lurus dengan waktu.</p>
+                    <p>Rumus yang digunakan: s = v × t, dimana s adalah jarak, v adalah kecepatan, dan t adalah waktu.</p>
+                </div>
+            </div>
+            
+            <!-- Simulasi GLBB -->
+            <div class="simulation-container">
+                <h2>Simulasi Gerak Lurus Berubah Beraturan (GLBB)</h2>
+                <p>Atur percepatan dan waktu untuk melihat bagaimana benda bergerak dengan percepatan konstan.</p>
+                
+                <div class="controls">
+                    <div class="control-group">
+                        <label for="glbb-acceleration">Percepatan: <span class="value-display" id="glbb-acceleration-value">2</span> m/s²</label>
+                        <input type="range" id="glbb-acceleration" class="slider" min="0.5" max="5" step="0.5" value="2">
+                    </div>
+                    <div class="control-group">
+                        <label for="glbb-time">Waktu: <span class="value-display" id="glbb-time-value">5</span> s</label>
+                        <input type="range" id="glbb-time" class="slider" min="1" max="10" value="5">
+                    </div>
+                </div>
+                
+                <button class="btn" id="start-glbb">Mulai Simulasi</button>
+                <button class="btn" id="reset-glbb">Reset</button>
+                
+                <div class="animation-area" id="glbb-animation">
+                    <div class="object" id="glbb-object"></div>
+                </div>
+                
+                <div class="info-display">
+                    <div class="info-item">
+                        <div class="info-label">Percepatan</div>
+                        <div class="info-value" id="glbb-info-acceleration">2 m/s²</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Waktu</div>
+                        <div class="info-value" id="glbb-info-time">0 s</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Kecepatan</div>
+                        <div class="info-value" id="glbb-info-speed">0 m/s</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Jarak</div>
+                        <div class="info-value" id="glbb-info-distance">0 m</div>
+                    </div>
+                </div>
+                
+                <div class="card" style="margin-top: 1.5rem;">
+                    <h3>Penjelasan Simulasi GLBB</h3>
+                    <p>Dalam simulasi ini, Anda dapat melihat bagaimana benda bergerak dengan percepatan konstan. Perhatikan bahwa kecepatan benda berubah secara teratur setiap saat, sehingga jarak yang ditempuh tidak berbanding lurus dengan waktu.</p>
+                    <p>Rumus yang digunakan: vt = v0 + a × t dan s = v0 × t + ½ × a × t², dimana vt adalah kecepatan akhir, v0 adalah kecepatan awal (0 m/s), a adalah percepatan, t adalah waktu, dan s adalah jarak.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Halaman Kuis -->
+        <section id="kuis" class="page">
+            <h1>Kuis GLB dan GLBB</h1>
+            <p>Jawablah 10 pertanyaan berikut untuk menguji pemahaman Anda tentang GLB dan GLBB!</p>
+            
+            <div class="quiz-container">
+                <div class="question">
+                    <h3>1. Apa definisi Gerak Lurus Beraturan (GLB)?</h3>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q1" id="q1a" value="a">
+                            <label for="q1a">Gerak benda dengan lintasan lurus dan kecepatan konstan</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q1" id="q1b" value="b">
+                            <label for="q1b">Gerak benda dengan lintasan lurus dan percepatan konstan</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q1" id="q1c" value="c">
+                            <label for="q1c">Gerak benda dengan lintasan melingkar dan kecepatan konstan</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q1" id="q1d" value="d">
+                            <label for="q1d">Gerak benda dengan lintasan lurus dan kecepatan berubah</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h3>2. Manakah yang merupakan ciri-ciri GLB?</h3>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q2" id="q2a" value="a">
+                            <label for="q2a">Kecepatan berubah dan percepatan nol</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q2" id="q2b" value="b">
+                            <label for="q2b">Kecepatan konstan dan percepatan nol</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q2" id="q2c" value="c">
+                            <label for="q2c">Kecepatan konstan dan percepatan konstan</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q2" id="q2d" value="d">
+                            <label for="q2d">Kecepatan berubah dan percepatan konstan</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h3>3. Apa rumus untuk menghitung jarak pada GLB?</h3>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q3" id="q3a" value="a">
+                            <label for="q3a">s = v × t</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q3" id="q3b" value="b">
+                            <label for="q3b">s = v0 × t + ½ × a × t²</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q3" id="q3c" value="c">
+                            <label for="q3c">v = s/t</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q3" id="q3d" value="d">
+                            <label for="q3d">vt² = v0² + 2 × a × s</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h3>4. Sebuah mobil bergerak dengan kecepatan 20 m/s selama 10 detik. Berapa jarak yang ditempuh mobil tersebut?</h3>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q4" id="q4a" value="a">
+                            <label for="q4a">2 meter</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q4" id="q4b" value="b">
+                            <label for="q4b">30 meter</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q4" id="q4c" value="c">
+                            <label for="q4c">200 meter</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q4" id="q4d" value="d">
+                            <label for="q4d">2000 meter</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h3>5. Apa definisi Gerak Lurus Berubah Beraturan (GLBB)?</h3>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q5" id="q5a" value="a">
+                            <label for="q5a">Gerak benda dengan lintasan lurus dan kecepatan konstan</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q5" id="q5b" value="b">
+                            <label for="q5b">Gerak benda dengan lintasan lurus dan percepatan konstan</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q5" id="q5c" value="c">
+                            <label for="q5c">Gerak benda dengan lintasan melingkar dan kecepatan konstan</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q5" id="q5d" value="d">
+                            <label for="q5d">Gerak benda dengan lintasan lurus dan percepatan berubah</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h3>6. Manakah yang merupakan ciri-ciri GLBB?</h3>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q6" id="q6a" value="a">
+                            <label for="q6a">Kecepatan berubah dan percepatan nol</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q6" id="q6b" value="b">
+                            <label for="q6b">Kecepatan konstan dan percepatan nol</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q6" id="q6c" value="c">
+                            <label for="q6c">Kecepatan berubah dan percepatan konstan</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q6" id="q6d" value="d">
+                            <label for="q6d">Kecepatan konstan dan percepatan konstan</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h3>7. Sebuah mobil mulai dari keadaan diam dan dipercepat dengan percepatan 2 m/s² selama 5 detik. Berapa kecepatan akhir mobil tersebut?</h3>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q7" id="q7a" value="a">
+                            <label for="q7a">2 m/s</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q7" id="q7b" value="b">
+                            <label for="q7b">5 m/s</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q7" id="q7c" value="c">
+                            <label for="q7c">7 m/s</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q7" id="q7d" value="d">
+                            <label for="q7d">10 m/s</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h3>8. Dalam GLB, grafik kecepatan terhadap waktu (v-t) akan berbentuk...</h3>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q8" id="q8a" value="a">
+                            <label for="q8a">Garis lurus sejajar sumbu t</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q8" id="q8b" value="b">
+                            <label for="q8b">Garis lurus miring</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q8" id="q8c" value="c">
+                            <label for="q8c">Kurva parabola</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q8" id="q8d" value="d">
+                            <label for="q8d">Sinusoidal</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h3>9. Sebuah benda bergerak dengan kecepatan awal 5 m/s dan percepatan 3 m/s² selama 4 detik. Berapa jarak yang ditempuh benda tersebut?</h3>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q9" id="q9a" value="a">
+                            <label for="q9a">20 meter</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q9" id="q9b" value="b">
+                            <label for="q9b">32 meter</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q9" id="q9c" value="c">
+                            <label for="q9c">44 meter</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q9" id="q9d" value="d">
+                            <label for="q9d">56 meter</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <h3>10. Manakah yang bukan merupakan contoh GLBB dalam kehidupan sehari-hari?</h3>
+                    <div class="options">
+                        <div class="option">
+                            <input type="radio" name="q10" id="q10a" value="a">
+                            <label for="q10a">Mobil yang sedang dipercepat dari keadaan diam</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q10" id="q10b" value="b">
+                            <label for="q10b">Benda yang dijatuhkan dari ketinggian tertentu</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q10" id="q10c" value="c">
+                            <label for="q10c">Mobil yang bergerak di jalan tol dengan kecepatan konstan</label>
+                        </div>
+                        <div class="option">
+                            <input type="radio" name="q10" id="q10d" value="d">
+                            <label for="q10d">Kereta api yang sedang berhenti (perlambatan)</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="btn" id="check-answers">Cek Jawaban</button>
+                
+                <div class="result" id="quiz-result">
+                    <div class="score" id="score-display">Skor: 0/10</div>
+                    <p id="score-message"></p>
+                    <div class="discussion" id="discussion">
+                        <h3>Pembahasan</h3>
+                        <div id="discussion-content"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <p>Dibuat oleh: Aoran Haofan Dahni XII M4-2</p>
+        <p>Media Pembelajaran Fisika SMA</p>
+    </footer>
+    
+    <script>
+        // Navigasi antar halaman
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pages = document.querySelectorAll('.page');
+        
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetPage = link.getAttribute('data-page');
+                
+                // Sembunyikan semua halaman
+                pages.forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                // Tampilkan halaman yang dipilih
+                document.getElementById(targetPage).classList.add('active');
+                
+                // Update active nav link
+                navLinks.forEach(navLink => {
+                    navLink.classList.remove('active');
+                });
+                link.classList.add('active');
+            });
+        });
+        
+        // Simulasi GLB
+        const glbSpeedSlider = document.getElementById('glb-speed');
+        const glbTimeSlider = document.getElementById('glb-time');
+        const glbSpeedValue = document.getElementById('glb-speed-value');
+        const glbTimeValue = document.getElementById('glb-time-value');
+        const glbObject = document.getElementById('glb-object');
+        const glbAnimation = document.getElementById('glb-animation');
+        const startGlbBtn = document.getElementById('start-glb');
+        const resetGlbBtn = document.getElementById('reset-glb');
+        const glbInfoTime = document.getElementById('glb-info-time');
+        const glbInfoDistance = document.getElementById('glb-info-distance');
+        const glbInfoSpeed = document.getElementById('glb-info-speed');
+        
+        // Update nilai display saat slider berubah
+        glbSpeedSlider.addEventListener('input', () => {
+            glbSpeedValue.textContent = glbSpeedSlider.value;
+            glbInfoSpeed.textContent = glbSpeedSlider.value + ' m/s';
+        });
+        
+        glbTimeSlider.addEventListener('input', () => {
+            glbTimeValue.textContent = glbTimeSlider.value;
+        });
+        
+        // Animasi GLB
+        let glbInterval;
+        let glbElapsedTime = 0;
+        
+        startGlbBtn.addEventListener('click', () => {
+            // Reset posisi objek
+            glbObject.style.left = '20px';
+            glbElapsedTime = 0;
+            
+            // Get values
+            const speed = parseFloat(glbSpeedSlider.value);
+            const time = parseFloat(glbTimeSlider.value);
+            
+            // Calculate max distance
+            const animationWidth = glbAnimation.offsetWidth - 60; // 60 = object width + margin
+            const maxDistance = speed * time;
+            const scale = animationWidth / maxDistance;
+            
+            // Start animation
+            glbInterval = setInterval(() => {
+                glbElapsedTime += 0.1;
+                
+                if (glbElapsedTime > time) {
+                    clearInterval(glbInterval);
+                    return;
+                }
+                
+                // Update position
+                const distance = speed * glbElapsedTime;
+                const position = 20 + (distance * scale);
+                glbObject.style.left = position + 'px';
+                
+                // Update info display
+                glbInfoTime.textContent = glbElapsedTime.toFixed(1) + ' s';
+                glbInfoDistance.textContent = distance.toFixed(1) + ' m';
+            }, 100);
+        });
+        
+        resetGlbBtn.addEventListener('click', () => {
+            clearInterval(glbInterval);
+            glbObject.style.left = '20px';
+            glbElapsedTime = 0;
+            glbInfoTime.textContent = '0 s';
+            glbInfoDistance.textContent = '0 m';
+        });
+        
+        // Simulasi GLBB
+        const glbbAccelerationSlider = document.getElementById('glbb-acceleration');
+        const glbbTimeSlider = document.getElementById('glbb-time');
+        const glbbAccelerationValue = document.getElementById('glbb-acceleration-value');
+        const glbbTimeValue = document.getElementById('glbb-time-value');
+        const glbbObject = document.getElementById('glbb-object');
+        const glbbAnimation = document.getElementById('glbb-animation');
+        const startGlbbBtn = document.getElementById('start-glbb');
+        const resetGlbbBtn = document.getElementById('reset-glbb');
+        const glbbInfoTime = document.getElementById('glbb-info-time');
+        const glbbInfoSpeed = document.getElementById('glbb-info-speed');
+        const glbbInfoDistance = document.getElementById('glbb-info-distance');
+        const glbbInfoAcceleration = document.getElementById('glbb-info-acceleration');
+        
+        // Update nilai display saat slider berubah
+        glbbAccelerationSlider.addEventListener('input', () => {
+            glbbAccelerationValue.textContent = glbbAccelerationSlider.value;
+            glbbInfoAcceleration.textContent = glbbAccelerationSlider.value + ' m/s²';
+        });
+        
+        glbbTimeSlider.addEventListener('input', () => {
+            glbbTimeValue.textContent = glbbTimeSlider.value;
+        });
+        
+        // Animasi GLBB
+        let glbbInterval;
+        let glbbElapsedTime = 0;
+        
+        startGlbbBtn.addEventListener('click', () => {
+            // Reset posisi objek
+            glbbObject.style.left = '20px';
+            glbbElapsedTime = 0;
+            
+            // Get values
+            const acceleration = parseFloat(glbbAccelerationSlider.value);
+            const time = parseFloat(glbbTimeSlider.value);
+            
+            // Calculate max distance
+            const animationWidth = glbbAnimation.offsetWidth - 60; // 60 = object width + margin
+            const maxDistance = 0.5 * acceleration * time * time;
+            const scale = animationWidth / maxDistance;
+            
+            // Start animation
+            glbbInterval = setInterval(() => {
+                glbbElapsedTime += 0.1;
+                
+                if (glbbElapsedTime > time) {
+                    clearInterval(glbbInterval);
+                    return;
+                }
+                
+                // Calculate speed and distance
+                const speed = acceleration * glbbElapsedTime;
+                const distance = 0.5 * acceleration * glbbElapsedTime * glbbElapsedTime;
+                
+                // Update position
+                const position = 20 + (distance * scale);
+                glbbObject.style.left = position + 'px';
+                
+                // Update info display
+                glbbInfoTime.textContent = glbbElapsedTime.toFixed(1) + ' s';
+                glbbInfoSpeed.textContent = speed.toFixed(1) + ' m/s';
+                glbbInfoDistance.textContent = distance.toFixed(1) + ' m';
+            }, 100);
+        });
+        
+        resetGlbbBtn.addEventListener('click', () => {
+            clearInterval(glbbInterval);
+            glbbObject.style.left = '20px';
+            glbbElapsedTime = 0;
+            glbbInfoTime.textContent = '0 s';
+            glbbInfoSpeed.textContent = '0 m/s';
+            glbbInfoDistance.textContent = '0 m';
+        });
+        
+        // Kuis
+        const checkAnswersBtn = document.getElementById('check-answers');
+        const quizResult = document.getElementById('quiz-result');
+        const scoreDisplay = document.getElementById('score-display');
+        const scoreMessage = document.getElementById('score-message');
+        const discussionContent = document.getElementById('discussion-content');
+        
+        // Jawaban yang benar
+        const correctAnswers = {
+            q1: 'a',
+            q2: 'b',
+            q3: 'a',
+            q4: 'c',
+            q5: 'b',
+            q6: 'c',
+            q7: 'd',
+            q8: 'a',
+            q9: 'c',
+            q10: 'c'
+        };
+        
+        // Pembahasan untuk setiap soal
+        const discussions = {
+            q1: 'GLB adalah gerak benda pada lintasan lurus dengan kecepatan konstan. Percepatan dalam GLB adalah nol karena tidak ada perubahan kecepatan.',
+            q2: 'Ciri-ciri GLB adalah kecepatan konstan dan percepatan nol. Perubahan jarak berbanding lurus dengan waktu.',
+            q3: 'Rumus untuk menghitung jarak pada GLB adalah s = v × t, dimana s adalah jarak, v adalah kecepatan, dan t adalah waktu.',
+            q4: 'Jarak = kecepatan × waktu = 20 m/s × 10 s = 200 meter.',
+            q5: 'GLBB adalah gerak benda pada lintasan lurus dengan percepatan konstan. Kecepatan benda berubah secara teratur terhadap waktu.',
+            q6: 'Ciri-ciri GLBB adalah kecepatan berubah dan percepatan konstan. Perubahan jarak tidak berbanding lurus dengan waktu.',
+            q7: 'Kecepatan akhir = kecepatan awal + percepatan × waktu = 0 + 2 m/s² × 5 s = 10 m/s.',
+            q8: 'Dalam GLB, grafik kecepatan terhadap waktu (v-t) akan berbentuk garis lurus sejajar sumbu t karena kecepatan konstan terhadap waktu.',
+            q9: 'Jarak = v0 × t + ½ × a × t² = 5 m/s × 4 s + ½ × 3 m/s² × (4 s)² = 20 m + 24 m = 44 meter.',
+            q10: 'Mobil yang bergerak di jalan tol dengan kecepatan konstan adalah contoh GLB, bukan GLBB, karena kecepatannya tidak berubah.'
+        };
+        
+        checkAnswersBtn.addEventListener('click', () => {
+            let score = 0;
+            let discussionHTML = '';
+            
+            // Check each answer
+            for (let i = 1; i <= 10; i++) {
+                const question = 'q' + i;
+                const selectedOption = document.querySelector(`input[name="${question}"]:checked`);
+                
+                if (selectedOption) {
+                    if (selectedOption.value === correctAnswers[question]) {
+                        score++;
+                        discussionHTML += `<p><strong>${i}. Benar.</strong> ${discussions[question]}</p>`;
+                    } else {
+                        discussionHTML += `<p><strong>${i}. Salah.</strong> Jawaban yang benar adalah ${correctAnswers[question]}. ${discussions[question]}</p>`;
+                    }
+                } else {
+                    discussionHTML += `<p><strong>${i}. Tidak dijawab.</strong> Jawaban yang benar adalah ${correctAnswers[question]}. ${discussions[question]}</p>`;
+                }
+            }
+            
+            // Display results
+            scoreDisplay.textContent = `Skor: ${score}/10`;
+            
+            if (score === 10) {
+                scoreMessage.textContent = 'Luar biasa! Anda menjawab semua pertanyaan dengan benar!';
+            } else if (score >= 7) {
+                scoreMessage.textContent = 'Bagus! Anda sudah memahami materi GLB dan GLBB dengan baik.';
+            } else if (score >= 5) {
+                scoreMessage.textContent = 'Cukup baik. Ada beberapa materi yang perlu Anda pelajari kembali.';
+            } else {
+                scoreMessage.textContent = 'Perlu belajar lebih giat lagi. Jangan menyerah!';
+            }
+            
+            discussionContent.innerHTML = discussionHTML;
+            quizResult.classList.add('show');
+        });
+    </script>
+</body>
+</html>
